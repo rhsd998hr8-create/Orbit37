@@ -272,7 +272,7 @@ aiButton.addEventListener('click',async()=>{
  if(!results.length){aiOutput.textContent='Önce en az birkaç rulet sonucu kaydet.';aiOutput.classList.add('show');return;}
  aiButton.disabled=true;aiButton.textContent='Analiz ediliyor…';aiOutput.textContent='Kayıtlar analiz ediliyor, lütfen bekle.';aiOutput.classList.add('show');
  try{
-  const response=await fetch('https://orbit37-ai.cg98hk8wwb.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'Orbit37',history:results.slice(),total:results.length,last:results.at(-1),localSummary:{red:results.filter(x=>color(x)==='red').length,black:results.filter(x=>color(x)==='black').length,zero:results.filter(x=>x===0).length}})});
+  const response=await fetch('https://orbit37-ai.cg98hk8wwb.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'Orbit37',history:results.slice(),total:results.length,last:results.at(-1),localSummary:{red:results.filter(x=>color(x)==='red').length,black:results.filter(x=>color(x)==='black').length,zero:results.filter(x=>x===0).length},appPredictions:{groups:el('groupResults').innerText,regions:el('regionResults').innerText,regionStatus:el('regionStatus').innerText,patterns:el('patternResults').innerText,patternStatus:el('patternStatus').innerText}})});
   const data=await response.json();
   if(!response.ok)throw new Error((data.error||'Sunucu isteği başarısız oldu.')+'\nTeknik bilgi: '+JSON.stringify(data));
   const answer=data.answer||data.output_text||data.message||data.result?.answer||data.result?.output_text||data.choices?.[0]?.message?.content||data.output?.flatMap(x=>x.content||[]).map(x=>x.text||'').filter(Boolean).join('\n')||'';
