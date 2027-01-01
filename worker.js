@@ -68,9 +68,10 @@ export default {
         body: JSON.stringify({
           model: "gpt-6-luna",
           store: false,
+          reasoning: { effort: "low" },
           instructions: "Veri analizi yap; kumar oynama teşviki, garanti veya kesin tahmin verme.",
           input: prompt,
-          max_output_tokens: 700
+          max_output_tokens: 3000
         })
       });
 
@@ -95,7 +96,9 @@ export default {
         return Response.json({
           error: "OpenAI yanıtı geldi ancak metin alanı boş.",
           response_status: result.status || "unknown",
-          output_types: (result.output || []).map(item => item.type)
+          incomplete_reason: result.incomplete_details?.reason || null,
+          output_types: (result.output || []).map(item => item.type),
+          usage: result.usage || null
         }, { status: 502, headers });
       }
 
