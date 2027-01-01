@@ -125,20 +125,41 @@ function render(){
  updateRegions();
 }
 function combinedScores(){
+ const history=results.slice(-250), recentStart=Math.max(0,history.length-50);
  const score=Array(37).fill(0);
- const history=results.slice(-250),recent=results.slice(-10);
- const scale=recent.length?recent.reduce((s,_,i)=>s+i+1,0)/Math.max(1,history.length):0;
- history.forEach(x=>score[x]+=scale);
- recent.forEach((x,i)=>score[x]+=i+1);
- // Son 3'lünün geçmişteki devamlarını; 3'lü eşleşme yoksa 2'liyi ekle.
- let len=3,matches=[];
- for(;len>=2;len--){
-  const seq=results.slice(-len);matches=[];
-  for(let i=0;i<=results.length-len-1;i++)if(seq.every((v,j)=>results[i+j]===v))matches.push(results[i+len]);
-  if(matches.length)break;
+ const wheelNeighbors=n=>{
+  const i=ORDER.indexOf(n);
+  return Array.from({length:9},(_,k)=>ORDER[(i+k-4+37)%37]);
+ };
+ // Genel frekans: son 250 kayıt; son 50 kayıt 2 kat ağırlık.
+ history.forEach((n,i)=>{score[n]+=i>=recentStart?2:1;});
+ // Geçiş analizi: mevcut son sayının geçmişteki tekrarlarından sonra gelen sonuçların
+ // Avrupa çarkındaki 4 sol/4 sağ komşusuna da puan ver.
+ const current=results.at(-1);
+ let transitionMatches=0;
+ for(let i=0;i<history.length-1;i++){
+  if(history[i]!==current)continue;
+  transitionMatches++;
+  const next=history[i+1];
+  const recency=i>=recentStart?2.5:1.25;
+  wheelNeighbors(next).forEach((v,j)=>{score[v]+=recency*(j===4?2:1);});
  }
- matches.forEach(x=>score[x]+=3);
- return {score,matchCount:matches.length,matchLength:matches.length?len:0,historyCount:history.length};
+ // En güncel birkaç sonucun çark komşularına daha hafif bir yakınlık katkısı.
+ history.slice(-8).forEach((n,i)=>{
+  const weight=(i+1)/8*.45;
+  wheelNeighbors(n).forEach((v,j)=>{score[v]+=weight*(j===4?1.5:.35);});
+ });
+ // Benzer peş peşe serilerin tarihsel devamları ek bir katkı alır.
+ let matchLength=0,matches=[];
+ for(let len=3;len>=2;len--){
+  const seq=history.slice(-len);matches=[];
+  for(let i=0;i<=history.length-len-1;i++){
+   if(seq.every((v,j)=>history[i+j]===v))matches.push(history[i+len]);
+  }
+  if(matches.length){matchLength=len;break;}
+ }
+ matches.forEach(n=>{score[n]+=2.25;});
+ return {score,matchCount:matches.length,matchLength,historyCount:history.length,transitionMatches};
 }
 function updateGroups(){
  const box=el('groupResults');
@@ -213,7 +234,7 @@ function updateRegions(){
   state={signature,centers:chosen.map(r=>r.center),history:[...(Array.isArray(state.history)?state.history:[]),...chosen.map(r=>r.center)].slice(-16)};
   try{localStorage.setItem('orbit37_region_rotation_v1',JSON.stringify(state));}catch(e){}
  }
- status.textContent='Birleşik geçmiş + güncel seri analizi · tekrar eden yakın bölgeler azaltıldı · '+data.historyCount+' kayıt';
+ status.textContent='250 kayıt frekansı + son 50 ağırlığı + sayı sonrası tarihsel çark geçişleri · '+data.historyCount+' kayıt';
  box.innerHTML=chosen.map((r,i)=>'<div class="regioncard"><h3>'+(i+1)+'. Bölge</h3><div class="regionnums"><span>'+r.center+'</span></div></div>').join('');
 }
 const pad=el('pad');
