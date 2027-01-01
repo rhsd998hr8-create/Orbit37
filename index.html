@@ -138,11 +138,33 @@ function updateRegions(){
   const nums=Array.from({length:9},(_,k)=>ORDER[(start+k)%37]);
   regions.push({nums,score:nums.reduce((s,x)=>s+weighted[x],0),center:nums[4],start});
  }
- regions.sort((a,b)=>b.score-a.score||a.start-b.start);
- const chosen=[];
- for(const r of regions){if(chosen.every(q=>r.nums.every(x=>!q.nums.includes(x))))chosen.push(r);if(chosen.length===2)break;}
- status.textContent='Son 250 kayıt + son 10 turun ağırlığı + geçmişte benzer serilerin devamları birlikte değerlendirildi · '+data.historyCount+' kayıt';
- box.innerHTML=chosen.map((r,i)=>'<div class="regioncard"><h3>'+ (i+1)+'. Bölge · Merkez '+r.center+'</h3><div class="regionnums">'+r.nums.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="regionmeta">Birleşik analiz puanı: '+r.score.toFixed(1)+'</div></div>').join('');
+ let state={signature:'',centers:[],history:[]};
+ try{state=Object.assign(state,JSON.parse(localStorage.getItem('orbit37_region_rotation_v1')||'{}'));}catch(e){}
+ const signature=results.join(',');
+ let chosen=[];
+ if(state.signature===signature&&Array.isArray(state.centers)&&state.centers.length===2){
+  chosen=state.centers.map(center=>regions.find(r=>r.center===center)).filter(Boolean);
+ }
+ if(chosen.length!==2){
+  const recent=(Array.isArray(state.history)?state.history:[]).slice(-8);
+  const ranked=regions.map(r=>{
+   const overlap=recent.reduce((n,center)=>{
+    const idx=ORDER.indexOf(center),near=new Set(Array.from({length:9},(_,k)=>ORDER[(idx+k-4+37)%37]));
+    return n+(r.nums.some(x=>near.has(x))?1:0);
+   },0);
+   // Son gösterilen bölgelerin çark komşularına tekrar dönmeyi belirgin biçimde azalt.
+   const adjusted=r.score*(1-Math.min(.72,overlap*.18));
+   return {...r,adjusted,overlap};
+  }).sort((a,b)=>b.adjusted-a.adjusted||b.score-a.score||a.start-b.start);
+  for(const r of ranked){
+   if(chosen.every(q=>r.nums.every(x=>!q.nums.includes(x))))chosen.push(r);
+   if(chosen.length===2)break;
+  }
+  state={signature,centers:chosen.map(r=>r.center),history:[...(Array.isArray(state.history)?state.history:[]),...chosen.map(r=>r.center)].slice(-16)};
+  try{localStorage.setItem('orbit37_region_rotation_v1',JSON.stringify(state));}catch(e){}
+ }
+ status.textContent='Birleşik geçmiş + güncel seri analizi · tekrar eden yakın bölgeler azaltıldı · '+data.historyCount+' kayıt';
+ box.innerHTML=chosen.map((r,i)=>'<div class="regioncard"><h3>'+(i+1)+'. Bölge · Merkez '+r.center+'</h3><div class="regionnums">'+r.nums.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="regionmeta">Birleşik puan: '+r.score.toFixed(1)+' · tekrar azaltma uygulanmış seçim</div></div>').join('');
 }
 const pad=el('pad');
 pad.addEventListener('click',function(ev){
