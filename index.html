@@ -135,6 +135,11 @@ if(freshMode){
   localStorage.setItem(recoveryFlag,'1');
  }
 }
+// Explicit recovery link: restore the embedded 319-result snapshot on demand.
+if(!freshMode && new URLSearchParams(location.search).get('recover')==='319'){
+ results=imported228.slice();
+ localStorage.setItem(key,JSON.stringify(results));
+}
 const color=n=>n===0?'zero':RED.includes(n)?'red':'black';
 const save=()=>localStorage.setItem(key,JSON.stringify(results));
 const el=id=>document.getElementById(id);
