@@ -134,7 +134,7 @@ function render(){
  updateRegions();
 }
 function combinedScores(){
- const history=results.slice(-250), recentStart=Math.max(0,history.length-50);
+ const history=results.slice(), recentStart=Math.max(0,history.length-50);
  const score=Array(37).fill(0);
  const wheelNeighbors=n=>{
   const i=ORDER.indexOf(n);
@@ -243,7 +243,7 @@ function updateRegions(){
   state={signature,centers:chosen.map(r=>r.center),history:[...(Array.isArray(state.history)?state.history:[]),...chosen.map(r=>r.center)].slice(-16)};
   try{localStorage.setItem('orbit37_region_rotation_v1',JSON.stringify(state));}catch(e){}
  }
- status.textContent='250 kayıt frekansı + son 50 ağırlığı + sayı sonrası tarihsel çark geçişleri · '+data.historyCount+' kayıt';
+ status.textContent='Tüm kayıtların frekansı + son 50 ağırlığı + sayı sonrası tarihsel çark geçişleri · '+data.historyCount+' kayıt';
  box.innerHTML=chosen.map((r,i)=>'<div class="regioncard"><h3>'+(i+1)+'. Bölge</h3><div class="regionnums"><span>'+r.center+'</span></div></div>').join('');
 }
 const pad=el('pad');
