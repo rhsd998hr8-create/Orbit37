@@ -279,6 +279,14 @@ el('reset').onclick=()=>{if(confirm('Tüm kayıtlar silinsin mi?')){results=[];s
 el('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Orbit 37',exportedAt:new Date().toISOString(),results},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='orbit37-kayitlar.json';a.click();URL.revokeObjectURL(a.href)};
 render();
 
+// Explicit in-app backup import runs in the main app's own browser context.
+if(!freshMode && new URLSearchParams(location.search).get('loadbackup')==='1'){
+ fetch('./orbit37-kayitlar.json?v=319')
+  .then(r=>{if(!r.ok)throw new Error('Yedek dosyası açılamadı');return r.json()})
+  .then(data=>{if(!Array.isArray(data.results)||data.results.length!==319)throw new Error('Yedek 319 kayıt içermiyor');results=data.results.map(Number);save();render();})
+  .catch(e=>{alert('Yedek yüklenemedi: '+e.message)});
+}
+
 const aiButton=el('aiAnalyze'),aiOutput=el('aiOutput');
 aiButton.addEventListener('click',async()=>{
  if(!results.length){aiOutput.textContent='Önce en az birkaç rulet sonucu kaydet.';aiOutput.classList.add('show');return;}
