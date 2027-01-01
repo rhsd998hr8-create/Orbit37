@@ -69,6 +69,8 @@ h2{font-size:14px;margin:0 0 10px;color:#c9e5e4;letter-spacing:.3px}
 .region-status-card{background:#0a2230;border:1px solid #245063;border-radius:12px;padding:8px;font-size:11px;color:#c9e5e4}
 .region-status-card .muted{font-size:10px;margin-top:5px;line-height:1.35}
 @media(max-width:650px){.prediction-cards{grid-template-columns:1fr 1fr}.prediction-home{min-width:0}.prediction-home .regioncard{padding:6px}.prediction-home .regioncard h3{font-size:10px}.prediction-home .regionnums span{font-size:10px;padding:3px 4px}.region-status-card{padding:6px;font-size:10px}}
+
+.ai-tools{display:grid;gap:7px;margin-top:9px}.ai-button{width:100%;background:linear-gradient(110deg,#176b62,#245c91);border-color:#398d91;font-weight:700}.ai-output{display:none;white-space:pre-wrap;line-height:1.5;background:#071c29;border:1px solid #286071;border-radius:10px;padding:10px;font-size:12px;color:#e8f4f3}.ai-output.show{display:block}.ai-button:disabled{opacity:.65}
 </style>
 </head>
 <body>
@@ -85,7 +87,7 @@ h2{font-size:14px;margin:0 0 10px;color:#c9e5e4;letter-spacing:.3px}
    <div class="region-status-card"><div class="muted" id="regionStatus">En az 10 kayıt girildiğinde hesaplanır.</div></div>
    <div class="regiongrid" id="regionResults"></div>
   </div>
-  <div class="regionnote">Geçmiş ve son sayı dizilimine dayalı puanlama; kesin sonuç tahmini değildir.</div>
+  <div class="regionnote">Geçmiş ve son sayı dizilimine dayalı puanlama; kesin sonuç tahmini değildir.</div><div class="ai-tools"><button type="button" class="ai-button" id="aiAnalyze">✦ Yapay zekâ analizi</button><div class="ai-output" id="aiOutput" aria-live="polite"></div></div>
  </div>
  <div class="panel recent-home"><h2>SON GELEN SAYILAR</h2><div class="recent" id="recent"><span class="muted">Henüz kayıt yok.</span></div><h2 style="margin-top:12px">SON 10 TUR ÖZETİ</h2><div class="chips" id="last10"><span class="muted">Sayı girdikçe burada görünür.</span></div></div>
 </section>
@@ -250,5 +252,18 @@ el('undo').onclick=el('undo2').onclick=()=>{results.pop();save();render()};
 el('reset').onclick=()=>{if(confirm('Tüm kayıtlar silinsin mi?')){results=[];save();render()}};
 el('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Orbit 37',exportedAt:new Date().toISOString(),results},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='orbit37-kayitlar.json';a.click();URL.revokeObjectURL(a.href)};
 render();
+
+const aiButton=el('aiAnalyze'),aiOutput=el('aiOutput');
+aiButton.addEventListener('click',async()=>{
+ if(!results.length){aiOutput.textContent='Önce en az birkaç rulet sonucu kaydet.';aiOutput.classList.add('show');return;}
+ aiButton.disabled=true;aiButton.textContent='Analiz ediliyor…';aiOutput.textContent='Kayıtlar analiz ediliyor, lütfen bekle.';aiOutput.classList.add('show');
+ try{
+  const response=await fetch('https://orbit37-ai.cg98hk8wwb.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'Orbit37',history:results.slice(),total:results.length,last:results.at(-1),localSummary:{red:results.filter(x=>color(x)==='red').length,black:results.filter(x=>color(x)==='black').length,zero:results.filter(x=>x===0).length}})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'Sunucu isteği başarısız oldu.');
+  aiOutput.textContent=data.answer||'Analiz yanıtı boş geldi.';
+ }catch(error){aiOutput.textContent='Bağlantı hatası: '+(error.message||'Worker yanıt vermedi.');}
+ finally{aiButton.disabled=false;aiButton.textContent='✦ Yapay zekâ analizi';}
+});
 </script>
 </body></html>
