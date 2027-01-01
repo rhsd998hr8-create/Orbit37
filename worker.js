@@ -82,13 +82,22 @@ export default {
         );
       }
 
-      const answer = (result.output || [])
-        .filter(item => item.type === "message")
-        .flatMap(item => item.content || [])
-        .filter(item => item.type === "output_text")
-        .map(item => item.text)
-        .join("\n")
-        .trim();
+      const answer = (
+        result.output_text ||
+        (result.output || [])
+          .flatMap(item => item.content || [])
+          .filter(item => item.type === "output_text" || item.type === "text")
+          .map(item => item.text || "")
+          .join("\n")
+      ).trim();
+
+      if (!answer) {
+        return Response.json({
+          error: "OpenAI yanıtı geldi ancak metin alanı boş.",
+          response_status: result.status || "unknown",
+          output_types: (result.output || []).map(item => item.type)
+        }, { status: 502, headers });
+      }
 
       return Response.json({ answer }, { headers });
     } catch (error) {
