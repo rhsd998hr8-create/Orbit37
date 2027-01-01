@@ -28,7 +28,7 @@ h2{font-size:14px;margin:0 0 10px;color:#c9e5e4;letter-spacing:.3px}
 .recent{display:flex;gap:6px;overflow:auto;padding:2px 0 6px}.ball{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:750;border:1px solid #ffffff24}.ball.red{background:#a92f36}.ball.black{background:#17252d}.ball.zero{background:#087b56}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bars{display:grid;gap:8px}.barrow{display:grid;grid-template-columns:28px 1fr 30px;gap:8px;align-items:center;font-size:12px}.track{height:9px;background:#071a25;border-radius:9px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#218e75,#e2b95b);border-radius:9px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#0a2230;border:1px solid #245063;border-radius:20px;padding:6px 9px;font-size:12px}.muted{color:var(--muted)}.foot{font-size:11px;color:#91aab1;line-height:1.45;padding:2px 4px 15px}
-.regiongrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.prediction-home .prediction-heading{margin-top:12px}.latest-inline{display:flex;align-items:baseline;gap:10px;text-align:left;margin:2px 0 6px}.latest-inline strong{font-size:32px}.prediction-home .regioncard{padding:8px}.regioncard{background:#0a2230;border:1px solid #245063;border-radius:12px;padding:11px}.regioncard h3{font-size:13px;margin:0 0 8px;color:#c9e5e4}.regionnums{display:flex;flex-wrap:wrap;gap:5px}.regionnums span{border-radius:18px;padding:5px 8px;background:#17394a;font-weight:700}.regionmeta{font-size:11px;color:var(--muted);margin-top:8px}.regionnote{font-size:11px;color:var(--muted);line-height:1.45;margin-top:10px}@media(max-width:650px){.regiongrid{grid-template-columns:1fr}}
+.regiongrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.prediction-home .prediction-heading{margin-top:10px}.topgrid{grid-template-columns:1fr 1.25fr;align-items:start}.wheel-home .wheel{width:clamp(115px,24vw,190px)}.prediction-home .regiongrid{grid-template-columns:1fr 1fr}.recent-home{grid-column:1 / -1}.latest-inline{display:flex;align-items:baseline;gap:10px;text-align:left;margin:2px 0 6px}.latest-inline strong{font-size:32px}.prediction-home .regioncard{padding:8px}.regioncard{background:#0a2230;border:1px solid #245063;border-radius:12px;padding:11px}.regioncard h3{font-size:13px;margin:0 0 8px;color:#c9e5e4}.regionnums{display:flex;flex-wrap:wrap;gap:5px}.regionnums span{border-radius:18px;padding:5px 8px;background:#17394a;font-weight:700}.regionmeta{font-size:11px;color:var(--muted);margin-top:8px}.regionnote{font-size:11px;color:var(--muted);line-height:1.45;margin-top:10px}@media(max-width:650px){.regiongrid{grid-template-columns:1fr}}
 @media(max-width:650px){.topgrid,.two{grid-template-columns:1fr}.wheel{width:190px}.panel{padding:11px}.num{padding:11px 0}.brand{font-size:18px}header{padding:12px 1px}}
 
 /* Compact one-screen dashboard: keep live predictions visible without scrolling. */
@@ -45,7 +45,7 @@ h2{font-size:14px;margin:0 0 10px;color:#c9e5e4;letter-spacing:.3px}
  header{padding:7px 1px}
  main{gap:7px}
  .panel{padding:8px;border-radius:12px}
- .topgrid{grid-template-columns:1fr 1fr;gap:7px}
+ .topgrid{grid-template-columns:.9fr 1.1fr;gap:7px}.wheel-home .wheel{width:clamp(92px,25vw,145px)}.wheel-home .wheelwrap{flex-wrap:nowrap}.prediction-home .regiongrid{grid-template-columns:1fr 1fr}.recent-home{grid-column:1 / -1}
  .wheel{width:clamp(92px,25vw,145px);border-width:5px}
  .wheelwrap{gap:6px}
  .latest{min-width:50px}.latest strong{font-size:25px}
@@ -68,14 +68,16 @@ h2{font-size:14px;margin:0 0 10px;color:#c9e5e4;letter-spacing:.3px}
 <header><div><div class="brand">◉ ORBIT <span>37</span></div><div class="sub">AVRUPA RULETİ • SONUÇ TAKİP VE İSTATİSTİK</div></div><div class="actions"><button class="secondary" id="undo">↶ Geri al</button><button class="warn" id="reset">Sıfırla</button></div></header>
 <main>
 <section class="topgrid">
- <div class="panel prediction-home"><h2>SONUÇ VE TÜM TAHMİNLER</h2>
-  <div class="latest latest-inline"><strong id="lastNum">—</strong><small id="lastColor">Henüz sonuç yok</small></div>
+ <div class="panel wheel-home"><h2>ÇARK GÖRÜNÜMÜ</h2>
+  <div class="wheelwrap"><div class="wheel"><div class="wheelcenter" id="wheelLast">—</div></div><div class="latest"><strong id="lastNum">—</strong><small id="lastColor">Henüz sonuç yok</small></div></div>
   <div class="stats"><div class="stat"><b id="total">0</b><small>Toplam tur</small></div><div class="stat"><b id="reds">0</b><small>Kırmızı</small></div><div class="stat"><b id="blacks">0</b><small>Siyah</small></div></div>
-  <h2 class="prediction-heading">ÇARK BÖLGELERİ</h2><div class="muted" id="regionStatus">En az 10 kayıt girildiğinde hesaplanır.</div><div class="regiongrid" id="regionResults"></div>
-  <h2 class="prediction-heading">RENK · DÜZİNE · SÜTUN</h2><div class="regiongrid" id="groupResults"></div>
-  <div class="regionnote">Adaylar geçmiş sonuçlar ve son sayı dizilimiyle puanlanır; kesin tahmin değildir.</div>
  </div>
- <div class="panel"><h2>SON GELEN SAYILAR</h2><div class="recent" id="recent"><span class="muted">Henüz kayıt yok.</span></div><h2 style="margin-top:16px">SON 10 TUR ÖZETİ</h2><div class="chips" id="last10"><span class="muted">Sayı girdikçe burada görünür.</span></div></div>
+ <div class="panel prediction-home"><h2>ANLIK TAHMİNLER</h2>
+  <div class="regiongrid" id="groupResults"></div>
+  <h2 class="prediction-heading">İKİ ÇARK BÖLGESİ</h2><div class="muted" id="regionStatus">En az 10 kayıt girildiğinde hesaplanır.</div><div class="regiongrid" id="regionResults"></div>
+  <div class="regionnote">Geçmiş ve son sayı dizilimine dayalı puanlama; kesin sonuç tahmini değildir.</div>
+ </div>
+ <div class="panel recent-home"><h2>SON GELEN SAYILAR</h2><div class="recent" id="recent"><span class="muted">Henüz kayıt yok.</span></div><h2 style="margin-top:12px">SON 10 TUR ÖZETİ</h2><div class="chips" id="last10"><span class="muted">Sayı girdikçe burada görünür.</span></div></div>
 </section>
 <section class="panel"><h2>GELEN SAYIYI KAYDET</h2><div class="inputgrid" id="pad">
 <button type="button" class="num zero" data-n="0">0</button>
@@ -140,11 +142,13 @@ function updateGroups(){
  });
  const topTwo=a=>a.map((score,i)=>({score,i})).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,2);
  const dz=topTwo(dozen),cl=topTwo(column),co=topTwo(tone);
+ const numberTop=s.map((score,n)=>({score,n})).filter(o=>o.n>0).sort((a,b)=>b.score-a.score||a.n-b.n).slice(0,2);
  const namesD=['1. düzine (1–12)','2. düzine (13–24)','3. düzine (25–36)'];
  const namesC=['1. sütun','2. sütun','3. sütun'];
  const namesT=['Kırmızı','Siyah'];
- const card=(title,items,names)=>'<div class="regioncard"><h3>'+title+'</h3><div class="regionnums">'+items.map(o=>'<span>'+names[o.i]+'</span>').join('')+'</div><div class="regionmeta">Birleşik analiz puanı: '+items.map(o=>o.score.toFixed(1)).join(' / ')+'</div></div>';
- box.innerHTML=card('2 düzine adayı',dz,namesD)+card('2 sütun adayı',cl,namesC)+card('Renk adayı',co.slice(0,1),namesT);
+ const card=(title,items,names)=>'<div class="regioncard"><h3>'+title+'</h3><div class="regionnums">'+items.map(o=>'<span>'+names[o.i]+'</span>').join('')+'</div><div class="regionmeta">Puan: '+items.map(o=>o.score.toFixed(1)).join(' / ')+'</div></div>';
+ const numsCard='<div class="regioncard"><h3>2 sayı adayı</h3><div class="regionnums">'+numberTop.map(o=>'<span>'+o.n+'</span>').join('')+'</div><div class="regionmeta">Birleşik puana göre ilk iki sayı</div></div>';
+ box.innerHTML=numsCard+card('2 düzine',dz,namesD)+card('2 sütun',cl,namesC)+card('Renk',co.slice(0,1),namesT);
 }
 function updatePatterns(){
  const status=el('patternStatus'),box=el('patternResults');
