@@ -1,3 +1,4 @@
+// Orbit37 AI Worker — deployed from the connected GitHub repository.
 const ALLOWED_ORIGIN = "https://rhsd998hr8-create.github.io";
 
 function corsHeaders(origin) {
