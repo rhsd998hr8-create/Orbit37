@@ -30,6 +30,38 @@ h2{font-size:14px;margin:0 0 10px;color:#c9e5e4;letter-spacing:.3px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#0a2230;border:1px solid #245063;border-radius:20px;padding:6px 9px;font-size:12px}.muted{color:var(--muted)}.foot{font-size:11px;color:#91aab1;line-height:1.45;padding:2px 4px 15px}
 .regiongrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.regioncard{background:#0a2230;border:1px solid #245063;border-radius:12px;padding:11px}.regioncard h3{font-size:13px;margin:0 0 8px;color:#c9e5e4}.regionnums{display:flex;flex-wrap:wrap;gap:5px}.regionnums span{border-radius:18px;padding:5px 8px;background:#17394a;font-weight:700}.regionmeta{font-size:11px;color:var(--muted);margin-top:8px}.regionnote{font-size:11px;color:var(--muted);line-height:1.45;margin-top:10px}@media(max-width:650px){.regiongrid{grid-template-columns:1fr}}
 @media(max-width:650px){.topgrid,.two{grid-template-columns:1fr}.wheel{width:190px}.panel{padding:11px}.num{padding:11px 0}.brand{font-size:18px}header{padding:12px 1px}}
+
+/* Compact one-screen dashboard: keep live predictions visible without scrolling. */
+@media(min-width:651px){
+ main{grid-template-columns:1fr 1fr;gap:8px}
+ .topgrid{grid-column:1 / -1;gap:8px}
+ main>section:nth-of-type(2){grid-column:1 / -1}
+ main>section:nth-of-type(3),main>section:nth-of-type(4){grid-column:span 1}
+ main>section:nth-of-type(5){grid-column:1 / -1}
+ main>section:nth-of-type(6){grid-column:1 / -1}
+}
+@media(max-width:650px){
+ body{padding-left:7px;padding-right:7px}
+ header{padding:7px 1px}
+ main{gap:7px}
+ .panel{padding:8px;border-radius:12px}
+ .topgrid{grid-template-columns:1fr 1fr;gap:7px}
+ .wheel{width:clamp(92px,25vw,145px);border-width:5px}
+ .wheelwrap{gap:6px}
+ .latest{min-width:50px}.latest strong{font-size:25px}
+ .stats{gap:4px;margin-top:7px}.stat{padding:5px}.stat b{font-size:15px}.stat small{font-size:9px}
+ .recent{gap:4px}.ball{flex-basis:27px;height:27px;font-size:11px}
+ h2{font-size:11px;margin-bottom:6px}
+ .num{padding:7px 0;font-size:12px}
+ .inputgrid{gap:4px}
+ .regiongrid{grid-template-columns:1fr 1fr;gap:5px}
+ .regioncard{padding:7px}.regioncard h3{font-size:11px;margin-bottom:5px}.regionnums{gap:3px}.regionnums span{padding:3px 5px;font-size:10px}.regionmeta,.regionnote{font-size:9px;margin-top:5px}
+ .two{grid-template-columns:1fr 1fr;gap:7px}
+ .bars{gap:4px}.barrow{grid-template-columns:18px 1fr 18px;gap:4px;font-size:9px}
+ .chips{gap:3px}.chip{padding:4px 6px;font-size:9px}
+ .controlrow{gap:4px;margin-top:6px}.controlrow button{padding:7px 5px;font-size:10px}
+ .foot{font-size:9px;padding-bottom:7px}
+}
 </style>
 </head>
 <body>
