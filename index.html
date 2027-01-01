@@ -82,7 +82,7 @@ h2{font-size:14px;margin:0 0 10px;color:#c9e5e4;letter-spacing:.3px}
  <div class="panel prediction-home"><h2>ANLIK TAHMİNLER · HEPSİ BİR ARADA</h2>
   <div class="prediction-cards">
    <div class="regiongrid" id="groupResults"></div>
-   <div class="region-status-card"><b>Çark bölgeleri</b><div class="muted" id="regionStatus">En az 10 kayıt girildiğinde hesaplanır.</div></div>
+   <div class="region-status-card"><div class="muted" id="regionStatus">En az 10 kayıt girildiğinde hesaplanır.</div></div>
    <div class="regiongrid" id="regionResults"></div>
   </div>
   <div class="regionnote">Geçmiş ve son sayı dizilimine dayalı puanlama; kesin sonuç tahmini değildir.</div>
@@ -152,13 +152,11 @@ function updateGroups(){
  });
  const topTwo=a=>a.map((score,i)=>({score,i})).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,2);
  const dz=topTwo(dozen),cl=topTwo(column),co=topTwo(tone);
- const numberTop=s.map((score,n)=>({score,n})).filter(o=>o.n>0).sort((a,b)=>b.score-a.score||a.n-b.n).slice(0,2);
  const namesD=['1. düzine (1–12)','2. düzine (13–24)','3. düzine (25–36)'];
  const namesC=['1. sütun','2. sütun','3. sütun'];
  const namesT=['Kırmızı','Siyah'];
- const card=(title,items,names)=>'<div class="regioncard"><h3>'+title+'</h3><div class="regionnums">'+items.map(o=>'<span>'+names[o.i]+'</span>').join('')+'</div><div class="regionmeta">Puan: '+items.map(o=>o.score.toFixed(1)).join(' / ')+'</div></div>';
- const numsCard='<div class="regioncard"><h3>2 sayı adayı</h3><div class="regionnums">'+numberTop.map(o=>'<span>'+o.n+'</span>').join('')+'</div><div class="regionmeta">Birleşik puana göre ilk iki sayı</div></div>';
- box.innerHTML=numsCard+card('2 düzine',dz,namesD)+card('2 sütun',cl,namesC)+card('Renk',co.slice(0,1),namesT);
+ const card=(title,items,names)=>'<div class="regioncard"><h3>'+title+'</h3><div class="regionnums">'+items.map(o=>'<span>'+names[o.i]+'</span>').join('')+'</div></div>';
+ box.innerHTML=card('2 düzine',dz,namesD)+card('2 sütun',cl,namesC)+card('Renk',co.slice(0,1),namesT);
 }
 function updatePatterns(){
  const status=el('patternStatus'),box=el('patternResults');
@@ -216,7 +214,7 @@ function updateRegions(){
   try{localStorage.setItem('orbit37_region_rotation_v1',JSON.stringify(state));}catch(e){}
  }
  status.textContent='Birleşik geçmiş + güncel seri analizi · tekrar eden yakın bölgeler azaltıldı · '+data.historyCount+' kayıt';
- box.innerHTML=chosen.map((r,i)=>'<div class="regioncard"><h3>'+(i+1)+'. Bölge · Merkez '+r.center+'</h3><div class="regionnums">'+r.nums.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="regionmeta">Birleşik puan: '+r.score.toFixed(1)+' · tekrar azaltma uygulanmış seçim</div></div>').join('');
+ box.innerHTML=chosen.map((r,i)=>'<div class="regioncard"><h3>'+(i+1)+'. Bölge</h3><div class="regionnums"><span>'+r.center+'</span></div></div>').join('');
 }
 const pad=el('pad');
 pad.addEventListener('click',function(ev){
