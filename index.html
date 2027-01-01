@@ -42,14 +42,14 @@ h2{font-size:14px;margin:0 0 10px;color:#c9e5e4;letter-spacing:.3px}
 <section class="panel"><h2>GELEN SAYIYI KAYDET</h2><div class="inputgrid" id="pad">
 <button type="button" class="num zero" data-n="0">0</button>
 <button type="button" class="num red" data-n="1">1</button><button type="button" class="num black" data-n="2">2</button><button type="button" class="num red" data-n="3">3</button><button type="button" class="num black" data-n="4">4</button><button type="button" class="num red" data-n="5">5</button><button type="button" class="num black" data-n="6">6</button><button type="button" class="num red" data-n="7">7</button><button type="button" class="num black" data-n="8">8</button><button type="button" class="num red" data-n="9">9</button><button type="button" class="num black" data-n="10">10</button><button type="button" class="num black" data-n="11">11</button><button type="button" class="num red" data-n="12">12</button><button type="button" class="num black" data-n="13">13</button><button type="button" class="num red" data-n="14">14</button><button type="button" class="num black" data-n="15">15</button><button type="button" class="num red" data-n="16">16</button><button type="button" class="num black" data-n="17">17</button><button type="button" class="num red" data-n="18">18</button><button type="button" class="num red" data-n="19">19</button><button type="button" class="num black" data-n="20">20</button><button type="button" class="num red" data-n="21">21</button><button type="button" class="num black" data-n="22">22</button><button type="button" class="num red" data-n="23">23</button><button type="button" class="num black" data-n="24">24</button><button type="button" class="num red" data-n="25">25</button><button type="button" class="num black" data-n="26">26</button><button type="button" class="num red" data-n="27">27</button><button type="button" class="num black" data-n="28">28</button><button type="button" class="num black" data-n="29">29</button><button type="button" class="num red" data-n="30">30</button><button type="button" class="num black" data-n="31">31</button><button type="button" class="num red" data-n="32">32</button><button type="button" class="num black" data-n="33">33</button><button type="button" class="num red" data-n="34">34</button><button type="button" class="num black" data-n="35">35</button><button type="button" class="num red" data-n="36">36</button></div><div class="controlrow"><button class="secondary" id="undo2">↶ Son kaydı sil</button><button class="secondary" id="export">Kayıtları dışa aktar</button></div></section>
-<section class="panel"><h2>DÜZİNE · SÜTUN · RENK DAĞILIMI</h2><div class="regiongrid" id="groupResults"></div><div class="regionnote">Son 10 sonuç kullanılır. Daha yeni sonuçlara daha yüksek ağırlık verilir. Düzine ve sütunda ilk iki aday, renkte ilk aday gösterilir. Bu istatistiksel aday sıralamasıdır; rulet dönüşleri bağımsızdır ve sonuç garantisi vermez.</div></section>
+<section class="panel"><h2>DÜZİNE · SÜTUN · RENK DAĞILIMI</h2><div class="regiongrid" id="groupResults"></div><div class="regionnote">Tüm kayıtların son 250 tanesi, son 10 turun artan ağırlığı ve geçmişte benzer peş peşe dizilimlerden sonra gelen sayılar birlikte puanlanır. Düzine ve sütunda ilk iki aday, renkte ilk aday gösterilir. Bu istatistiksel aday sıralamasıdır; rulet dönüşleri bağımsızdır ve sonuç garantisi vermez.</div></section>
 <section class="panel"><h2>BENZER PEŞ PEŞE GELEN SAYILAR</h2><div class="muted" id="patternStatus">Geçmiş seri karşılaştırması hazırlanıyor.</div><div class="regiongrid" id="patternResults"></div><div class="regionnote">Son gelen 3 sayılık sıra, daha önceki kayıtların içinde aranır. Aynı sıra bulunamazsa son 2 sayıya göre karşılaştırma yapılır. Eşleşmelerden sonra gelen sayılar yalnızca geçmişteki devamları gösterir; sonraki rulet sonucunu tahmin etmez.</div></section>
-<section class="panel"><h2>ÇARK BÖLGESİ ANALİZİ</h2><div class="muted" id="regionStatus">En az 10 kayıt girildiğinde hesaplanır.</div><div class="regiongrid" id="regionResults"></div><div class="regionnote">Son 250 sonuç incelenir; son 50 sonuca 2 kat ağırlık verilir. Bölgeler Avrupa çarkında merkez sayının 4 sol ve 4 sağ komşusundan oluşur ve birbirleriyle çakışmaz. Bu geçmiş sıklık analizidir; sonraki dönüşü tahmin etmez.</div></section>
+<section class="panel"><h2>ÇARK BÖLGESİ ANALİZİ</h2><div class="muted" id="regionStatus">En az 10 kayıt girildiğinde hesaplanır.</div><div class="regiongrid" id="regionResults"></div><div class="regionnote">Son 250 kayıt, son 10 turun artan ağırlığı ve geçmişte benzer peş peşe dizilimlerin devamları birlikte incelenir. Bölgeler Avrupa çarkında merkez sayının 4 sol ve 4 sağ komşusundan oluşur ve birbirleriyle çakışmaz. Bu geçmiş sıklık analizidir; sonraki dönüşü tahmin etmez.</div></section>
 <section class="two">
  <div class="panel"><h2>SAYI FREKANSLARI · TÜM KAYITLAR</h2><div class="bars" id="freq"><span class="muted">Analiz için sayı gir.</span></div></div>
  <div class="panel"><h2>DAĞILIM</h2><div class="stats"><div class="stat"><b id="even">0</b><small>Çift</small></div><div class="stat"><b id="odd">0</b><small>Tek</small></div><div class="stat"><b id="zeroCount">0</b><small>Sıfır</small></div><div class="stat"><b id="low">0</b><small>1–18</small></div><div class="stat"><b id="high">0</b><small>19–36</small></div><div class="stat"><b id="dozens">—</b><small>En sık düzine</small></div></div><h2 style="margin-top:16px">ÇARK SIRASI</h2><div class="chips" id="wheelOrder"></div></div>
 </section>
-<div class="foot">Bu uygulama sonuçları kaydetmek ve geçmiş dağılımını incelemek içindir. Rulet dönüşleri bağımsızdır; geçmiş sonuçlar bir sonraki sayıyı güvenilir biçimde tahmin etmez. Veriler bu cihazın tarayıcısında saklanır.</div>
+<div class="foot">Bu uygulama sonuçları kaydetmek ve geçmiş dağılımını incelemek içindir. Rulet dönüşleri bağımsızdır; geçmiş sonuçlar bir sonraki sayıyı güvenilir biçimde tahmin etmez. Veriler bu cihazın tarayıcısında kalıcı yerel depolamada saklanır; tarayıcı/site verileri silinirse kaybolabilir. Düzenli dışa aktarma yedeği alın.</div>
 </main>
 <script>
 const RED=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
@@ -74,27 +74,40 @@ function render(){
  updateRegions();
  updateGroups();
 }
+function combinedScores(){
+ const score=Array(37).fill(0);
+ const history=results.slice(-250),recent=results.slice(-10);
+ const scale=recent.length?recent.reduce((s,_,i)=>s+i+1,0)/Math.max(1,history.length):0;
+ history.forEach(x=>score[x]+=scale);
+ recent.forEach((x,i)=>score[x]+=i+1);
+ // Son 3'lünün geçmişteki devamlarını; 3'lü eşleşme yoksa 2'liyi ekle.
+ let len=3,matches=[];
+ for(;len>=2;len--){
+  const seq=results.slice(-len);matches=[];
+  for(let i=0;i<=results.length-len-1;i++)if(seq.every((v,j)=>results[i+j]===v))matches.push(results[i+len]);
+  if(matches.length)break;
+ }
+ matches.forEach(x=>score[x]+=3);
+ return {score,matchCount:matches.length,matchLength:matches.length?len:0,historyCount:history.length};
+}
 function updateGroups(){
  const box=el('groupResults');
- const sample=results.slice(-10);
- if(sample.length<10){box.innerHTML='<div class="muted">Bu analiz için 10 sonuç gerekli. Kalan: '+(10-sample.length)+'</div>';return;}
+ if(results.length<10){box.innerHTML='<div class="muted">Birleşik analiz için en az 10 sonuç gerekli. Kalan: '+(10-results.length)+'</div>';return;}
+ const data=combinedScores(),s=data.score;
  const dozen=[0,0,0],column=[0,0,0],tone=[0,0];
- sample.forEach((x,i)=>{
-  const weight=i+1;
-  if(x>=1&&x<=12)dozen[0]+=weight;else if(x<=24&&x>=13)dozen[1]+=weight;else if(x>=25)dozen[2]+=weight;
-  if(x>0)column[(x-1)%3]+=weight;
-  if(x!==0)tone[RED.includes(x)?0:1]+=weight;
+ s.forEach((v,x)=>{
+  if(x>=1&&x<=12)dozen[0]+=v;else if(x<=24&&x>=13)dozen[1]+=v;else if(x>=25)dozen[2]+=v;
+  if(x>0)column[(x-1)%3]+=v;
+  if(x!==0)tone[RED.includes(x)?0:1]+=v;
  });
- const topTwo=a=>a.map((score,i)=>({score,i})).sort((a,b)=>b.score-a.score||b.i-a.i).slice(0,2);
+ const topTwo=a=>a.map((score,i)=>({score,i})).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,2);
  const dz=topTwo(dozen),cl=topTwo(column),co=topTwo(tone);
  const namesD=['1. düzine (1–12)','2. düzine (13–24)','3. düzine (25–36)'];
  const namesC=['1. sütun','2. sütun','3. sütun'];
  const namesT=['Kırmızı','Siyah'];
- const card=(title,items,names)=>'<div class="regioncard"><h3>'+title+'</h3><div class="regionnums">'+items.map(o=>'<span>'+names[o.i]+'</span>').join('')+'</div><div class="regionmeta">Son 10 turun ağırlıklı puanı: '+items.map(o=>o.score).join(' / ')+'</div></div>';
+ const card=(title,items,names)=>'<div class="regioncard"><h3>'+title+'</h3><div class="regionnums">'+items.map(o=>'<span>'+names[o.i]+'</span>').join('')+'</div><div class="regionmeta">Birleşik analiz puanı: '+items.map(o=>o.score.toFixed(1)).join(' / ')+'</div></div>';
  box.innerHTML=card('2 düzine adayı',dz,namesD)+card('2 sütun adayı',cl,namesC)+card('Renk adayı',co.slice(0,1),namesT);
 }
-
-
 function updatePatterns(){
  const status=el('patternStatus'),box=el('patternResults');
  if(results.length<4){status.textContent='Seri karşılaştırması için en az 4 sayı gir.';box.innerHTML='';return;}
@@ -119,19 +132,17 @@ function updatePatterns(){
 
 function updateRegions(){
  const box=el('regionResults'),status=el('regionStatus');
- if(results.length<10){status.textContent=`Analiz için ${10-results.length} kayıt daha gerekli.`;box.innerHTML='';return;}
- const sample=results.slice(-250),recent=results.slice(-50),weighted=Array(37).fill(0);
- sample.forEach(x=>weighted[x]++);recent.forEach(x=>weighted[x]++);
- const regions=[];
+ if(results.length<10){status.textContent='Analiz için '+(10-results.length)+' kayıt daha gerekli.';box.innerHTML='';return;}
+ const data=combinedScores(),weighted=data.score,regions=[];
  for(let start=0;start<37;start++){
   const nums=Array.from({length:9},(_,k)=>ORDER[(start+k)%37]);
   regions.push({nums,score:nums.reduce((s,x)=>s+weighted[x],0),center:nums[4],start});
  }
- regions.sort((a,b)=>a.score-b.score||a.start-b.start);
+ regions.sort((a,b)=>b.score-a.score||a.start-b.start);
  const chosen=[];
  for(const r of regions){if(chosen.every(q=>r.nums.every(x=>!q.nums.includes(x))))chosen.push(r);if(chosen.length===2)break;}
- status.textContent=`${sample.length} sonuç değerlendirildi · son 50 sonuç 2 kat ağırlıklı`;
- box.innerHTML=chosen.map((r,i)=>`<div class="regioncard"><h3>${i+1}. Bölge · Merkez ${r.center}</h3><div class="regionnums">${r.nums.map(x=>`<span>${x}</span>`).join('')}</div><div class="regionmeta">Ağırlıklı geçmiş görülme toplamı: ${r.score}</div></div>`).join('');
+ status.textContent='Son 250 kayıt + son 10 turun ağırlığı + geçmişte benzer serilerin devamları birlikte değerlendirildi · '+data.historyCount+' kayıt';
+ box.innerHTML=chosen.map((r,i)=>'<div class="regioncard"><h3>'+ (i+1)+'. Bölge · Merkez '+r.center+'</h3><div class="regionnums">'+r.nums.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="regionmeta">Birleşik analiz puanı: '+r.score.toFixed(1)+'</div></div>').join('');
 }
 const pad=el('pad');
 pad.addEventListener('click',function(ev){
