@@ -121,13 +121,13 @@ if(freshMode){
   localStorage.setItem(freshInit,'1');
  }
 }else{
- const importFlag='orbit37_export_319_replace_v6';
+ const importFlag='orbit37_export_397_replace_v7';
  if(!localStorage.getItem(importFlag)){
   results=imported397.slice();
   localStorage.setItem(key,JSON.stringify(results));
   localStorage.setItem(importFlag,'1');
  }
- // Restore the embedded 319-result backup whenever the main app has no history.
+ // Restore the embedded 397-result backup whenever the main app has no history.
  // This avoids depending on query-string handling or a separate browser storage context.
  if(results.length===0){
   results=imported397.slice();
@@ -135,7 +135,7 @@ if(freshMode){
  }
 }
 // Explicit recovery link: restore the embedded 319-result snapshot on demand.
-if(!freshMode && new URLSearchParams(location.search).get('recover')==='319'){
+if(!freshMode && new URLSearchParams(location.search).get('recover')==='397'){
  results=imported397.slice();
  localStorage.setItem(key,JSON.stringify(results));
 }
