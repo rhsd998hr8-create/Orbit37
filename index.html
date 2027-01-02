@@ -127,12 +127,11 @@ if(freshMode){
   localStorage.setItem(key,JSON.stringify(results));
   localStorage.setItem(importFlag,'1');
  }
- // One-time recovery for the user's missing main history.
- const recoveryFlag='orbit37_restore_319_once_v1';
- if(results.length===0 && !localStorage.getItem(recoveryFlag)){
+ // Restore the embedded 319-result backup whenever the main app has no history.
+ // This avoids depending on query-string handling or a separate browser storage context.
+ if(results.length===0){
   results=imported228.slice();
   localStorage.setItem(key,JSON.stringify(results));
-  localStorage.setItem(recoveryFlag,'1');
  }
 }
 // Explicit recovery link: restore the embedded 319-result snapshot on demand.
