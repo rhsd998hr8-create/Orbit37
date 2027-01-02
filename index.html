@@ -305,26 +305,19 @@ window.restoreOrbitBackup=function(){
 const aiButton=el('aiAnalyze'),aiOutput=el('aiOutput');
 aiButton.addEventListener('click',async()=>{
  if(!results.length){aiOutput.textContent='Önce kayıt yükle veya sayı gir.';aiOutput.classList.add('show');return;}
- aiButton.disabled=true;
- aiButton.textContent='Analiz ediliyor…';
- aiOutput.textContent='319 kayıt yapay zekâ tarafından analiz ediliyor…';
- aiOutput.classList.add('show');
+ aiButton.disabled=true;aiButton.textContent='Ortak analiz yapılıyor…';aiOutput.classList.add('show');
  try{
-  const response=await fetch('https://orbit37-ai.cg98hk8wwb.workers.dev',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({app:'Orbit37',history:results.slice(),total:results.length,last:results[results.length-1]})
-  });
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||('Sunucu hatası: '+response.status));
-  const answer=data.answer||data.output_text||data.message||data.result?.answer||data.choices?.[0]?.message?.content||data.output?.flatMap(x=>x.content||[]).map(x=>x.text||'').filter(Boolean).join('\n')||'';
-  aiOutput.textContent=answer||'Yapay zekâdan yanıt geldi ancak metin bulunamadı: '+JSON.stringify(data).slice(0,800);
- }catch(error){
-  aiOutput.textContent='Yapay zekâ bağlantı hatası: '+(error.message||'Bilinmeyen hata');
- }finally{
-  aiButton.disabled=false;
-  aiButton.textContent='✦ Yapay zekâ analizi';
- }
+  updateRegions();
+  const programCenters=[...el('regionResults').querySelectorAll('.regionnums span')].map(x=>Number(x.textContent)).filter(Number.isInteger).slice(0,2);
+  if(programCenters.length!==2)throw new Error('İki bölge oluşturmak için en az 10 kayıt gerekli.');
+  const response=await fetch('https://orbit37-ai.cg98hk8wwb.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'Orbit37',history:results.slice(),total:results.length,last:results[results.length-1],programCandidates:programCenters,instruction:'Programın önerdiği iki çakışmasız bölgeyi geçmiş sonuçlarla birlikte değerlendir. Yalnızca bu iki aday arasından ortak kararı ver. Açıklama yazma; yalnızca {"centers":[sayı1,sayı2]} biçiminde JSON döndür.'})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||('Sunucu hatası: '+response.status));
+  const answer=data.answer||data.output_text||data.message||data.result?.answer||data.choices?.[0]?.message?.content||data.output?.flatMap(x=>x.content||[]).map(x=>x.text||'').filter(Boolean).join('\\n')||'';
+  let aiCenters=null;try{const parsed=typeof answer==='string'?JSON.parse(answer):answer;if(Array.isArray(parsed?.centers))aiCenters=parsed.centers.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=36);}catch(e){}
+  const finalCenters=aiCenters?.length===2&&new Set(aiCenters).size===2?aiCenters:programCenters;
+  aiOutput.textContent='ORTAK BÖLGE MERKEZLERİ\\n'+finalCenters.join('     •     ');
+ }catch(error){aiOutput.textContent='Analiz yapılamadı: '+(error.message||'Bilinmeyen hata');}
+ finally{aiButton.disabled=false;aiButton.textContent='✦ Yapay zekâ analizi';}
 });
 </script>
 </body></html>
