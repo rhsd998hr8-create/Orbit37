@@ -234,36 +234,35 @@ function updateRegions(){
  if(results.length<10){status.textContent='Analiz için '+(10-results.length)+' kayıt daha gerekli.';box.innerHTML='';return;}
  const data=combinedScores(),weighted=data.score,regions=[];
  for(let start=0;start<37;start++){
-  const nums=Array.from({length:9},(_,k)=>ORDER[(start+k)%37]);
-  regions.push({nums,score:nums.reduce((s,x)=>s+weighted[x],0),center:nums[4],start});
+  const nums=Array.from({length:7},(_,k)=>ORDER[(start+k)%37]);
+  regions.push({nums,score:nums.reduce((s,x)=>s+weighted[x],0),center:nums[3],start});
  }
  let state={signature:'',centers:[],history:[]};
  try{state=Object.assign(state,JSON.parse(localStorage.getItem('orbit37_region_rotation_v1')||'{}'));}catch(e){}
  const signature=results.join(',');
  let chosen=[];
- if(state.signature===signature&&Array.isArray(state.centers)&&state.centers.length===2){
+ if(state.signature===signature&&Array.isArray(state.centers)&&state.centers.length===3){
   chosen=state.centers.map(center=>regions.find(r=>r.center===center)).filter(Boolean);
  }
- if(chosen.length!==2){
-  const recent=(Array.isArray(state.history)?state.history:[]).slice(-8);
+ if(chosen.length!==3){
+  const recent=(Array.isArray(state.history)?state.history:[]).slice(-12);
   const ranked=regions.map(r=>{
    const overlap=recent.reduce((n,center)=>{
-    const idx=ORDER.indexOf(center),near=new Set(Array.from({length:9},(_,k)=>ORDER[(idx+k-4+37)%37]));
+    const idx=ORDER.indexOf(center),near=new Set(Array.from({length:7},(_,k)=>ORDER[(idx+k-3+37)%37]));
     return n+(r.nums.some(x=>near.has(x))?1:0);
    },0);
-   // Son gösterilen bölgelerin çark komşularına tekrar dönmeyi belirgin biçimde azalt.
-   const adjusted=r.score*(1-Math.min(.72,overlap*.18));
+   const adjusted=r.score*(1-Math.min(.78,overlap*.13));
    return {...r,adjusted,overlap};
   }).sort((a,b)=>b.adjusted-a.adjusted||b.score-a.score||a.start-b.start);
   for(const r of ranked){
    if(chosen.every(q=>r.nums.every(x=>!q.nums.includes(x))))chosen.push(r);
-   if(chosen.length===2)break;
+   if(chosen.length===3)break;
   }
-  state={signature,centers:chosen.map(r=>r.center),history:[...(Array.isArray(state.history)?state.history:[]),...chosen.map(r=>r.center)].slice(-16)};
+  state={signature,centers:chosen.map(r=>r.center),history:[...(Array.isArray(state.history)?state.history:[]),...chosen.map(r=>r.center)].slice(-24)};
   try{localStorage.setItem('orbit37_region_rotation_v1',JSON.stringify(state));}catch(e){}
  }
- status.textContent='Tüm geçmiş eşit ağırlıkta analiz edilir + tarihsel çark geçişleri · '+data.historyCount+' kayıt';
- box.innerHTML=chosen.map((r,i)=>'<div class="regioncard"><h3>'+(i+1)+'. Bölge</h3><div class="regionnums"><span>'+r.center+'</span></div></div>').join('');
+ status.textContent='Tüm geçmiş: '+data.historyCount+' kayıt · 3 ayrı 7’li çark bölgesi · toplam 21 çakışmasız sayı';
+ box.innerHTML=chosen.map((r,i)=>'<div class="regioncard"><h3>'+(i+1)+'. Bölge · Merkez '+r.center+'</h3><div class="regionnums">'+r.nums.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="regionmeta">Bölge puanı: '+r.score.toFixed(1)+'</div></div>').join('');
 }
 const pad=el('pad');
 pad.addEventListener('click',function(ev){
@@ -293,21 +292,25 @@ function scheduleAutoAI(){
  clearTimeout(autoAiTimer);const requestId=++autoAiRequest;
  if(!results.length){aiOutput.textContent='';aiOutput.classList.remove('show');return;}
  aiButton.style.display='none';aiOutput.classList.add('show');
- if(results.length<10){aiOutput.textContent='İki bölge için en az 10 kayıt gerekli.';return;}
+ if(results.length<10){aiOutput.textContent='3 bölge analizi için en az 10 kayıt gerekli.';return;}
  autoAiTimer=setTimeout(async()=>{
   const snapshot=results.slice();updateRegions();
-  const programCenters=[...el('regionResults').querySelectorAll('.regionnums span')].map(x=>Number(x.textContent)).filter(Number.isInteger).slice(0,2);
-  if(programCenters.length!==2)return;
-  aiOutput.textContent='İki bölge ortak analiz ediliyor…';
+  const programCenters=[...el('regionResults').querySelectorAll('.regioncard h3')].map(x=>Number((x.textContent.match(/Merkez (\\d+)/)||[])[1])).filter(Number.isInteger).slice(0,3);
+  if(programCenters.length!==3)return;
+  aiOutput.textContent='Yapay zekâ tüm geçmişi ve 3 çark bölgesini bağımsız karşılaştırıyor…';
   try{
-   const response=await fetch('https://orbit37-ai.cg98hk8wwb.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'Orbit37',history:snapshot,total:snapshot.length,last:snapshot[snapshot.length-1],programCandidates:programCenters,instruction:'Tüm geçmişi ve Avrupa rulet çarkı komşuluklarını bağımsız analiz et. Program adaylarını körü körüne tekrar etme. Programın puanlaması ile bağımsız değerlendirmeni karşılaştır ve ortak en güçlü iki çakışmayan bölge merkezini seç. Yalnızca JSON döndür: {"centers":[sayı1,sayı2]}.'})});
+   const response=await fetch('https://orbit37-ai.cg98hk8wwb.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'Orbit37',history:snapshot,total:snapshot.length,last:snapshot[snapshot.length-1],programCandidates:programCenters,instruction:'Avrupa rulet çarkı sırasını kullan: 0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26. Tüm geçmişi, geçmişte çıkan 7 komşulu bölge kümelerini, yakın dönem bölge hareketlerini ve programın adaylarını bağımsız analiz et. Program adaylarını körü körüne tekrar etme. Birbirleriyle hiç sayı çakışmayan 3 merkez seç; her merkez için merkez dahil sağında 3 ve solunda 3 çark komşusu vardır. Yalnızca JSON döndür: {"centers":[sayı1,sayı2,sayı3]}.'})});
    const data=await response.json();if(!response.ok)throw new Error(data.error||('Sunucu hatası: '+response.status));
    const answer=data.answer||data.output_text||data.message||data.result?.answer||data.choices?.[0]?.message?.content||data.output?.flatMap(x=>x.content||[]).map(x=>x.text||'').filter(Boolean).join('\\n')||'';
-   let aiCenters=null;try{const parsed=JSON.parse(String(answer).replace(/^\`\`\`json\s*/i,'').replace(/\`\`\`\s*$/,'').trim());if(Array.isArray(parsed.centers))aiCenters=parsed.centers.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=36);}catch(e){}
+   let aiCenters=null;try{const parsed=JSON.parse(String(answer).replace(/^\`\`\`json\\s*/i,'').replace(/\`\`\`\\s*$/,'').trim());if(Array.isArray(parsed.centers))aiCenters=parsed.centers.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=36);}catch(e){}
    if(requestId!==autoAiRequest||snapshot.length!==results.length||snapshot.some((n,i)=>n!==results[i]))return;
-   const finalCenters=aiCenters?.length===2&&new Set(aiCenters).size===2?aiCenters:programCenters;
-   aiOutput.textContent=finalCenters.join('     •     ');
-  }catch(error){if(requestId===autoAiRequest)aiOutput.textContent='Otomatik analiz bağlantı hatası: '+(error.message||'Bilinmeyen hata');}
+   if(aiCenters?.length===3&&new Set(aiCenters).size===3){
+    const wheel=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+    const sets=aiCenters.map(c=>{const p=wheel.indexOf(c);return Array.from({length:7},(_,k)=>wheel[(p+k-3+37)%37]);});
+    if(new Set(sets.flat()).size===21)aiOutput.textContent=aiCenters.map((c,i)=>'Merkez '+c+': '+sets[i].join(' · ')).join('\\n');
+    else aiOutput.textContent='Yapay zekâ adaylarında çakışma oluştu; programın 3 çakışmasız bölgesi esas alındı: '+programCenters.join(' · ');
+   }else aiOutput.textContent='Yapay zekâ 3 geçerli merkez üretemedi. Programın 3 çakışmasız merkezi: '+programCenters.join(' · ');
+  }catch(error){if(requestId===autoAiRequest)aiOutput.textContent='Yapay zekâ bağlantı hatası: '+(error.message||'Bilinmeyen hata')+' · Program merkezleri: '+programCenters.join(' · ');}
  },450);
 }
 </script>
