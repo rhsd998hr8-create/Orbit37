@@ -94,7 +94,7 @@ h2{font-size:14px;margin:0 0 10px;color:#c9e5e4;letter-spacing:.3px}
 </section>
 <section class="panel"><h2>GELEN SAYIYI KAYDET</h2><div class="inputgrid" id="pad">
 <button type="button" class="num zero" data-n="0">0</button>
-<button type="button" class="num red" data-n="1">1</button><button type="button" class="num black" data-n="2">2</button><button type="button" class="num red" data-n="3">3</button><button type="button" class="num black" data-n="4">4</button><button type="button" class="num red" data-n="5">5</button><button type="button" class="num black" data-n="6">6</button><button type="button" class="num red" data-n="7">7</button><button type="button" class="num black" data-n="8">8</button><button type="button" class="num red" data-n="9">9</button><button type="button" class="num black" data-n="10">10</button><button type="button" class="num black" data-n="11">11</button><button type="button" class="num red" data-n="12">12</button><button type="button" class="num black" data-n="13">13</button><button type="button" class="num red" data-n="14">14</button><button type="button" class="num black" data-n="15">15</button><button type="button" class="num red" data-n="16">16</button><button type="button" class="num black" data-n="17">17</button><button type="button" class="num red" data-n="18">18</button><button type="button" class="num red" data-n="19">19</button><button type="button" class="num black" data-n="20">20</button><button type="button" class="num red" data-n="21">21</button><button type="button" class="num black" data-n="22">22</button><button type="button" class="num red" data-n="23">23</button><button type="button" class="num black" data-n="24">24</button><button type="button" class="num red" data-n="25">25</button><button type="button" class="num black" data-n="26">26</button><button type="button" class="num red" data-n="27">27</button><button type="button" class="num black" data-n="28">28</button><button type="button" class="num black" data-n="29">29</button><button type="button" class="num red" data-n="30">30</button><button type="button" class="num black" data-n="31">31</button><button type="button" class="num red" data-n="32">32</button><button type="button" class="num black" data-n="33">33</button><button type="button" class="num red" data-n="34">34</button><button type="button" class="num black" data-n="35">35</button><button type="button" class="num red" data-n="36">36</button></div><div class="controlrow"><button class="secondary" id="undo2">↶ Son kaydı sil</button><button class="secondary" id="export">Kayıtları dışa aktar</button></div><div style="margin-top:10px"><button class="ai-button" id="importBackup">319 kaydı yedekten yükle</button><div class="muted" id="backupStatus" style="margin-top:8px">Yedek yükleme bekliyor.</div></div></section>
+<button type="button" class="num red" data-n="1">1</button><button type="button" class="num black" data-n="2">2</button><button type="button" class="num red" data-n="3">3</button><button type="button" class="num black" data-n="4">4</button><button type="button" class="num red" data-n="5">5</button><button type="button" class="num black" data-n="6">6</button><button type="button" class="num red" data-n="7">7</button><button type="button" class="num black" data-n="8">8</button><button type="button" class="num red" data-n="9">9</button><button type="button" class="num black" data-n="10">10</button><button type="button" class="num black" data-n="11">11</button><button type="button" class="num red" data-n="12">12</button><button type="button" class="num black" data-n="13">13</button><button type="button" class="num red" data-n="14">14</button><button type="button" class="num black" data-n="15">15</button><button type="button" class="num red" data-n="16">16</button><button type="button" class="num black" data-n="17">17</button><button type="button" class="num red" data-n="18">18</button><button type="button" class="num red" data-n="19">19</button><button type="button" class="num black" data-n="20">20</button><button type="button" class="num red" data-n="21">21</button><button type="button" class="num black" data-n="22">22</button><button type="button" class="num red" data-n="23">23</button><button type="button" class="num black" data-n="24">24</button><button type="button" class="num red" data-n="25">25</button><button type="button" class="num black" data-n="26">26</button><button type="button" class="num red" data-n="27">27</button><button type="button" class="num black" data-n="28">28</button><button type="button" class="num black" data-n="29">29</button><button type="button" class="num red" data-n="30">30</button><button type="button" class="num black" data-n="31">31</button><button type="button" class="num red" data-n="32">32</button><button type="button" class="num black" data-n="33">33</button><button type="button" class="num red" data-n="34">34</button><button type="button" class="num black" data-n="35">35</button><button type="button" class="num red" data-n="36">36</button></div><div class="controlrow"><button class="secondary" id="undo2">↶ Son kaydı sil</button><button class="secondary" id="export">Kayıtları dışa aktar</button></div><div style="margin-top:10px"><button class="ai-button" id="importBackup" type="button" onclick="restoreOrbitBackup()">319 kaydı yedekten yükle</button><div class="muted" id="backupStatus" style="margin-top:8px">Yedek yükleme bekliyor.</div></div></section>
 
 <section class="panel"><h2>BENZER PEŞ PEŞE GELEN SAYILAR</h2><div class="muted" id="patternStatus">Geçmiş seri karşılaştırması hazırlanıyor.</div><div class="regiongrid" id="patternResults"></div><div class="regionnote">Son gelen 3 sayılık sıra, daha önceki kayıtların içinde aranır. Aynı sıra bulunamazsa son 2 sayıya göre karşılaştırma yapılır. Eşleşmelerden sonra gelen sayılar yalnızca geçmişteki devamları gösterir; sonraki rulet sonucunu tahmin etmez.</div></section>
 
@@ -286,22 +286,22 @@ if(!freshMode && new URLSearchParams(location.search).get('loadbackup')==='1'){
   .catch(e=>{alert('Yedek yüklenemedi: '+e.message)});
 }
 
-const backupButton=el('importBackup'),backupStatus=el('backupStatus');
-backupButton.addEventListener('click',()=>{
+window.restoreOrbitBackup=function(){
+ const status=document.getElementById('backupStatus');
  try{
   if(!Array.isArray(imported228)||imported228.length!==319||imported228.some(n=>!Number.isInteger(n)||n<0||n>36))throw new Error('Yedek doğrulanamadı.');
   results=imported228.slice();
-  save();
+  localStorage.setItem(key,JSON.stringify(results));
   render();
   const stored=JSON.parse(localStorage.getItem(key)||'[]');
   if(stored.length!==319)throw new Error('Tarayıcı kaydı doğrulanamadı.');
-  backupStatus.textContent='Başarılı: 319 kayıt yüklendi ve kaydedildi.';
-  backupStatus.style.color='#6ee7b7';
+  status.textContent='Başarılı: 319 kayıt yüklendi ve kaydedildi.';
+  status.style.color='#6ee7b7';
  }catch(e){
-  backupStatus.textContent='Hata: '+e.message;
-  backupStatus.style.color='#ffb4a8';
+  status.textContent='Hata: '+e.message;
+  status.style.color='#ffb4a8';
  }
-});
+};
 const aiButton=el('aiAnalyze'),aiOutput=el('aiOutput');
 aiButton.addEventListener('click',async()=>{
  if(!results.length){aiOutput.textContent='Önce en az birkaç rulet sonucu kaydet.';aiOutput.classList.add('show');return;}
