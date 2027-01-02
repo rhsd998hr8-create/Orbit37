@@ -295,7 +295,7 @@ function scheduleAutoAI(){
  if(results.length<10){aiOutput.textContent='3 bölge analizi için en az 10 kayıt gerekli.';return;}
  autoAiTimer=setTimeout(async()=>{
   const snapshot=results.slice();updateRegions();
-  const programCenters=[...el('regionResults').querySelectorAll('.regioncard h3')].map(x=>Number((x.textContent.match(/Merkez (\\d+)/)||[])[1])).filter(Number.isInteger).slice(0,3);
+  const programCenters=[...el('regionResults').querySelectorAll('.regioncard h3')].map(x=>Number((x.textContent.match(/Merkez (\d+)/)||[])[1])).filter(Number.isInteger).slice(0,3);
   if(programCenters.length!==3)return;
   aiOutput.textContent='Yapay zekâ tüm geçmişi ve 3 çark bölgesini bağımsız karşılaştırıyor…';
   try{
