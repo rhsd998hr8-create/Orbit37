@@ -157,6 +157,7 @@ function render(){
  el('wheelOrder').innerHTML=ORDER.map(x=>`<span class="chip" style="border-color:${color(x)==='red'?'#a92f36':color(x)==='zero'?'#087b56':'#53636b'}">${x}</span>`).join('');
  updateGroups();
  updateRegions();
+ scheduleAutoAI();
 }
 function combinedScores(){
  const history=results.slice();
@@ -303,21 +304,27 @@ window.restoreOrbitBackup=function(){
  }
 };
 const aiButton=el('aiAnalyze'),aiOutput=el('aiOutput');
-aiButton.addEventListener('click',async()=>{
- if(!results.length){aiOutput.textContent='Önce kayıt yükle veya sayı gir.';aiOutput.classList.add('show');return;}
- aiButton.disabled=true;aiButton.textContent='Ortak analiz yapılıyor…';aiOutput.classList.add('show');
- try{
-  updateRegions();
+let autoAiTimer=null,autoAiRequest=0;
+function scheduleAutoAI(){
+ clearTimeout(autoAiTimer);const requestId=++autoAiRequest;
+ if(!results.length){aiOutput.textContent='';aiOutput.classList.remove('show');return;}
+ aiButton.style.display='none';aiOutput.classList.add('show');
+ if(results.length<10){aiOutput.textContent='İki bölge için en az 10 kayıt gerekli.';return;}
+ autoAiTimer=setTimeout(async()=>{
+  const snapshot=results.slice();updateRegions();
   const programCenters=[...el('regionResults').querySelectorAll('.regionnums span')].map(x=>Number(x.textContent)).filter(Number.isInteger).slice(0,2);
-  if(programCenters.length!==2)throw new Error('İki bölge oluşturmak için en az 10 kayıt gerekli.');
-  const response=await fetch('https://orbit37-ai.cg98hk8wwb.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'Orbit37',history:results.slice(),total:results.length,last:results[results.length-1],programCandidates:programCenters,instruction:'Programın önerdiği iki çakışmasız bölgeyi geçmiş sonuçlarla birlikte değerlendir. Yalnızca bu iki aday arasından ortak kararı ver. Açıklama yazma; yalnızca {"centers":[sayı1,sayı2]} biçiminde JSON döndür.'})});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||('Sunucu hatası: '+response.status));
-  const answer=data.answer||data.output_text||data.message||data.result?.answer||data.choices?.[0]?.message?.content||data.output?.flatMap(x=>x.content||[]).map(x=>x.text||'').filter(Boolean).join('\\n')||'';
-  let aiCenters=null;try{const parsed=typeof answer==='string'?JSON.parse(answer):answer;if(Array.isArray(parsed?.centers))aiCenters=parsed.centers.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=36);}catch(e){}
-  const finalCenters=aiCenters?.length===2&&new Set(aiCenters).size===2?aiCenters:programCenters;
-  aiOutput.textContent='ORTAK BÖLGE MERKEZLERİ\\n'+finalCenters.join('     •     ');
- }catch(error){aiOutput.textContent='Analiz yapılamadı: '+(error.message||'Bilinmeyen hata');}
- finally{aiButton.disabled=false;aiButton.textContent='✦ Yapay zekâ analizi';}
-});
+  if(programCenters.length!==2)return;
+  aiOutput.textContent='İki bölge ortak analiz ediliyor…';
+  try{
+   const response=await fetch('https://orbit37-ai.cg98hk8wwb.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'Orbit37',history:snapshot,total:snapshot.length,last:snapshot[snapshot.length-1],programCandidates:programCenters,instruction:'Tüm geçmişi ve Avrupa rulet çarkı komşuluklarını bağımsız analiz et. Program adaylarını körü körüne tekrar etme. Programın puanlaması ile bağımsız değerlendirmeni karşılaştır ve ortak en güçlü iki çakışmayan bölge merkezini seç. Yalnızca JSON döndür: {"centers":[sayı1,sayı2]}.'})});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||('Sunucu hatası: '+response.status));
+   const answer=data.answer||data.output_text||data.message||data.result?.answer||data.choices?.[0]?.message?.content||data.output?.flatMap(x=>x.content||[]).map(x=>x.text||'').filter(Boolean).join('\\n')||'';
+   let aiCenters=null;try{const parsed=JSON.parse(String(answer).replace(/^\`\`\`json\s*/i,'').replace(/\`\`\`\s*$/,'').trim());if(Array.isArray(parsed.centers))aiCenters=parsed.centers.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=36);}catch(e){}
+   if(requestId!==autoAiRequest||snapshot.length!==results.length||snapshot.some((n,i)=>n!==results[i]))return;
+   const finalCenters=aiCenters?.length===2&&new Set(aiCenters).size===2?aiCenters:programCenters;
+   aiOutput.textContent=finalCenters.join('     •     ');
+  }catch(error){if(requestId===autoAiRequest)aiOutput.textContent='Otomatik analiz bağlantı hatası: '+(error.message||'Bilinmeyen hata');}
+ },450);
+}
 </script>
 </body></html>
